@@ -1,0 +1,11 @@
+# kit 的 Python 脚本用到的库（drums.py 要 librosa；其余脚本只用标准库）。
+# 由 scripts/setup.sh 装进 ~/.kit-runtime/venv（Python 3.12）。
+librosa==1.0.0
+numpy==2.5.4
+# 逐句对齐 scripts/timestamps_cpu.py（从 video-talkcraft 复制来的，之后各改各的）。
+# 模型 767MB 不在这里：~/.cache/koubo/sherpa-onnx-fire-red-asr2-ctc-zh_en-int8-2026-02-25/
+sherpa-onnx==2.0.1
+onnxruntime==1.32.0
+soundfile==0.14.0
+zhconv==1.4.3
+pypinyin==0.55.0

@@ -1,0 +1,75 @@
+{
+ "_说明": "镜头表（Demo）：每镜一行。in/out 秒；card = 主件 / 主版式名（无卡写 none）；entry = 主动作；host = 人物卡状态（WIN_R 在右侧卡里 / NONE 还没上或不出镜 / AWAY 让位）；motif = true 是刻意回扣。字段说明见 _kit/风格J/README.md「镜头表 shots.json」。 jitter_allow 是设计内的震屏段（S06 报错落点整卡震一下）。",
+ "fps": 30,
+ "shots": [
+  {
+   "id": "S01",
+   "in": 0.0,
+   "out": 2.66,
+   "card": "Wall",
+   "entry": "fly",
+   "host": "NONE",
+   "say": "一周做二十条视频是什么感觉"
+  },
+  {
+   "id": "S02",
+   "in": 2.66,
+   "out": 5.44,
+   "card": "Versus",
+   "entry": "rise",
+   "host": "WIN_R",
+   "say": "我把同一个需求丢给两个工具"
+  },
+  {
+   "id": "S03",
+   "in": 5.44,
+   "out": 7.67,
+   "card": "Bar",
+   "entry": "grow",
+   "host": "WIN_R",
+   "say": "甲打八十分乙只有四十分"
+  },
+  {
+   "id": "S04",
+   "in": 7.67,
+   "out": 9.4,
+   "card": "Verdict",
+   "entry": "pop",
+   "host": "WIN_R",
+   "say": "但乙的结果能直接发"
+  },
+  {
+   "id": "S05",
+   "in": 9.4,
+   "out": 11.15,
+   "card": "DualFrame",
+   "entry": "rise",
+   "host": "WIN_R",
+   "say": "横屏竖屏一次都给你"
+  },
+  {
+   "id": "S06",
+   "in": 11.15,
+   "out": 12.87,
+   "card": "Terminal",
+   "entry": "type",
+   "host": "WIN_R",
+   "say": "甲这边还报了个错"
+  },
+  {
+   "id": "S07",
+   "in": 12.87,
+   "out": 16.0,
+   "card": "Pipeline",
+   "entry": "light",
+   "host": "WIN_R",
+   "say": "七步流程全自动跑完"
+  }
+ ],
+ "jitter_allow": [
+  [
+   12.35,
+   12.95
+  ]
+ ]
+}

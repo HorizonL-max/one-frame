@@ -1,0 +1,24 @@
+# 库和缓存（库装在本机 ~/.kit-runtime，见 README）
+node_modules/
+.cache/
+.remotion/
+
+# 渲染结果和每条片子的工作文件
+out/
+work/
+
+# 不进仓库的素材：
+#   public/ref/   对标原片的片段和截图，是别人的内容
+#   public/film/  每条片子的人声、人像、封面（体积大，且是本人出镜）
+#   只留组件预览要用的两组小图
+public/ref/
+public/film/*
+!public/film/cards/
+!public/film/comps/
+
+# macOS 在 exFAT 盘上留下的文件
+._*
+.DS_Store
+
+# 斜向胶卷（reel）的字体是商用 / 个人授权字体，只留在本机
+public/fonts/reel/
