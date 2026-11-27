@@ -66,7 +66,9 @@ if (typeof document !== 'undefined' && !document.getElementById('reel-fonts')) {
   st.textContent = FACES.map(([n, ps, f]) => `@font-face{font-family:${n};src:local("${ps}"),url("${staticFile(BRAND.fontDir + '/' + f)}");font-display:block}`).join('\n') + GEM_CSS;
   document.head.appendChild(st);
   const h = delayRender('fonts');
-  Promise.all([...FACES.map(([n]) => document.fonts.load(`40px ${n}`, '一条8')), document.fonts.load('40px "DIN Condensed"', '8000')])
+  // 商用字体没装、文件也不在时，document.fonts.load 可能一直不返回；最多等 4 秒，超时就用回退字体（苹方等）
+  const settle = <T,>(p: Promise<T>) => Promise.race([p, new Promise<void>((r) => setTimeout(r, 4000))]);
+  settle(Promise.all([...FACES.map(([n]) => document.fonts.load(`40px ${n}`, '一条8')), document.fonts.load('40px "DIN Condensed"', '8000')]))
     .then(() => continueRender(h))
     .catch((e) => {
       console.error(e);

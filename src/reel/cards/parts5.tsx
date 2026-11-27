@@ -26,7 +26,8 @@ if (typeof document !== 'undefined' && !document.getElementById('kb-pen')) {
   st.textContent = `@font-face{font-family:PEN;src:local("LiXuKe"),url("${staticFile(BRAND.fontDir + '/LX.ttf')}");font-display:block}`;
   document.head.appendChild(st);
   const h = delayRender('pen-font');
-  document.fonts.load('40px PEN', '悬不聊').then(() => continueRender(h)).catch(() => continueRender(h));
+  // 字体不在时可能一直不返回，最多等 4 秒
+  Promise.race([document.fonts.load('40px PEN', '悬不聊'), new Promise((r) => setTimeout(r, 4000))]).then(() => continueRender(h)).catch(() => continueRender(h));
 }
 
 /**
